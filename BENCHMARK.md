@@ -31,7 +31,7 @@ phase publishes. Scores are published here, including the misses.**
 
 | Phase | Score | Essentials | Reviewer notes |
 |---|---|---|---|
-| Phase 0 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
+| Phase 0 | PRE-SCORE 2026-12-03: 60/70 on scorable dimensions (dims 4, 9, 10 not yet scorable) | 1: 9/10 provisional; 8: 9/10 provisional; 9: not yet scorable | Does NOT clear the bar. Essentials 1 and 8 are provisional, not full; Essential 9 and dimensions 4 and 10 need produced lessons and learner evidence. Full fresh-eyes score re-runs on produced lessons before the phase's first publish. Detail: production log 2026-12-03. |
 | Phase 1 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
 | Phase 2 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
 | Phase 3 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
