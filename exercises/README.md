@@ -9,3 +9,12 @@ Phase 0's exercises together form the **Workshop Check**: editor open,
 Python running from the terminal, the course environment built, and the
 starter configuration answering from two different free models. Phase 1
 assumes the Workshop Check is complete.
+
+## Phase 0 — the Workshop Check (complete)
+
+| Folder | Topic | Check part |
+|---|---|---|
+| `aab-0-01/` | VS Code from zero | Part 1: editor open, a file created, edited, saved and run |
+| `aab-0-02/` | The terminal and Python | Part 2: Python proven from the terminal, hello script run by command |
+| `aab-0-03/` | One project, one environment | Part 3: venv built from `requirements.txt`, starter versions printed |
+| `aab-0-04/` | Your keys to the models | Part 4: keys safe in `.env`, starter configuration answered from two free models |
