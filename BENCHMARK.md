@@ -32,6 +32,7 @@ phase publishes. Scores are published here, including the misses.**
 | Phase | Score | Essentials | Reviewer notes |
 |---|---|---|---|
 | Phase 0 | PRE-SCORE 2026-12-03: 60/70 on scorable dimensions (dims 4, 9, 10 not yet scorable) | 1: 9/10 provisional; 8: 9/10 provisional; 9: not yet scorable | Does NOT clear the bar. Essentials 1 and 8 are provisional, not full; Essential 9 and dimensions 4 and 10 need produced lessons and learner evidence. Full fresh-eyes score re-runs on produced lessons before the phase's first publish. Detail: production log 2026-12-03. |
+| Phase 0 | FULL-SCORE ATTEMPT 2026-12-04: 68/80 on scorable dimensions (1: 9/10, 2: 8/10, 3: 9/10, 5: 9/10, 6: 7/10, 7: 9/10, 8: 9/10, 10: 8/10 provisional) | 1: 9/10; 8: 9/10; 9: deferred by owner ruling (see below) | OWNER RULING 2026-12-04: publish Phase 0 on the scorable score; dimensions 4 (Engagement) and 9 (Transfer) are measured AFTER publish, at the phase-completion checkpoint, once learners have attempted the Workshop Check. This resolves the circular pre-publish bar (Engagement and Transfer can only be measured after lessons publish). AAB 0.01 Part 1 (certified 96/100) publishes on this ruling through the agent-output eval gate. |
 | Phase 1 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
 | Phase 2 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
 | Phase 3 | Not yet scored | — | Scored fresh-eyes before the phase's first publish |
