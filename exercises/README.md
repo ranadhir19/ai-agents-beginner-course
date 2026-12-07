@@ -18,3 +18,9 @@ assumes the Workshop Check is complete.
 | `aab-0-02/` | The terminal and Python | Part 2: Python proven from the terminal, hello script run by command |
 | `aab-0-03/` | One project, one environment | Part 3: venv built from `requirements.txt`, starter versions printed |
 | `aab-0-04/` | Your keys to the models | Part 4: keys safe in `.env`, starter configuration answered from two free models |
+
+## Phase 1 — Your First Agents
+
+| Folder | Topic | Exercise |
+|---|---|---|
+| `aab-1-01/` | Python, gently | Ask a name, greet it three different ways: printing, a variable, a list, a loop, a decision, a function |
