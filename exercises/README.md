@@ -24,3 +24,4 @@ assumes the Workshop Check is complete.
 | Folder | Topic | Exercise |
 |---|---|---|
 | `aab-1-01/` | Python, gently | Ask a name, greet it three different ways: printing, a variable, a list, a loop, a decision, a function |
+| `aab-1-02/` | What an agent actually is | Sort eight everyday programs into chatbot / script / agent and defend each call in one line |
