@@ -25,3 +25,4 @@ assumes the Workshop Check is complete.
 |---|---|---|
 | `aab-1-01/` | Python, gently | Ask a name, greet it three different ways: printing, a variable, a list, a loop, a decision, a function |
 | `aab-1-02/` | What an agent actually is | Sort eight everyday programs into chatbot / script / agent and defend each call in one line |
+| `aab-1-03/` | Talking to a model | Change Penny's answers by changing nothing but her instructions: two instruction sets, one fixed question, one check that proves only the instructions moved |
