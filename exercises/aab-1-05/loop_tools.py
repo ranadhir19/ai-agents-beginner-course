@@ -227,7 +227,7 @@ def run_tool(name, args):
 
 
 # This doorway-block defines one_tool_call_by_hand: ONE tool call,
-# done slowly, in the open, exactly as AAB 1.05 Part 2 builds it.
+# done slowly, in the open, exactly as AAB 1.05 Part 1 builds it.
 # It starts from the message list, pretends the model asks for the
 # time tool (offline, no call is spent), runs that tool with this
 # file's own code, and puts the result back into the list as a new
