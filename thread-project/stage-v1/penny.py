@@ -4,7 +4,11 @@
 The model asks for a tool, the code runs it, the result goes back.
 New blocks are explained above them and in this stage's README.md.
 The --offline demo walks the same loop with pretend tool requests,
-so the loop can be studied with no key and no call.
+so the loop can be studied with no key and no call. Live mode runs
+the same loop with a real model in the pretend model's seat: the
+model asks for a tool, the code runs it, the result goes back as a
+tool message, and the loop stops when the model answers in words
+or when the step limit is reached.
 """
 
 import argparse
@@ -71,6 +75,126 @@ def run_tool(name, args):
     if name == "add":
         return TOOLS[name](args.get("a", 0), args.get("b", 0))
     return TOOLS[name]()
+
+
+# The tool descriptions the live doorway needs: for each tool, its
+# name, what it does in plain words, and — for the adding tool — the
+# two numbers it takes. Purpose: without these descriptions in the
+# request, the doorway never tells the model the tools exist, so the
+# model can only guess the time and the sum instead of asking.
+TOOL_SPECS = [
+    {
+        "type": "function",
+        "function": {
+            "name": "now",
+            "description": "Return the current time as words.",
+            "parameters": {"type": "object", "properties": {}},
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "add",
+            "description": "Add two numbers and return the total as words.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "a": {"type": "number"},
+                    "b": {"type": "number"},
+                },
+                "required": ["a", "b"],
+            },
+        },
+    },
+]
+
+
+def ask_model(messages):
+    """Send one message list to the model doorway; return its reply.
+
+    This is the sending recipe from AAB 1.03, with the tool
+    descriptions added: pack the model, the message list, the
+    temperature and the tool descriptions as the body, send it to
+    the doorway with the key in the Authorization header, and read
+    the reply. Purpose: without the header the doorway refuses the
+    call; without the 60-second limit a stuck call hangs forever
+    instead of failing in a way you can read.
+    """
+    key = os.environ.get(KEY_NAME, "")
+    if not key or "PASTE-YOUR" in key:
+        print(f"Missing key: put your free key in .env as {KEY_NAME}")
+        sys.exit(1)
+    body = {
+        "model": MODEL,
+        "messages": messages,
+        "temperature": TEMPERATURE,
+        "tools": TOOL_SPECS,
+    }
+    request = urllib.request.Request(
+        ENDPOINT,
+        data=json.dumps(body).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=60) as response:
+        reply = json.loads(response.read().decode("utf-8"))
+    return reply["choices"][0]["message"]
+
+
+def run_agent():
+    """Run the live loop: a real model where the pretend model stood.
+
+    Each round asks the model once. If its reply asks for a tool by
+    name, the tool runs through run_tool and its result goes back
+    into the message list as a tool message — the answer going
+    back, exactly as placed by hand in AAB 1.05 Part 1. If its
+    reply is an answer in words, the loop stops: that is the clear
+    "I am done", spoken in the model's own sentences. If the
+    rounds reach MAX_STEPS first, the loop stops and says it ran
+    out of steps. Purpose: without the word-answer exit the loop
+    would ask a finished model forever; without the limit exit a
+    confused live model becomes the runaway with real calls
+    attached.
+    """
+    messages = [
+        {"role": "system", "content": INSTRUCTIONS},
+        {"role": "user", "content": QUESTION},
+    ]
+    trace(f"question: {QUESTION}")
+    for step in range(1, MAX_STEPS + 1):
+        message = ask_model(messages)
+        messages.append(message)
+        tool_calls = message.get("tool_calls") or []
+        if not tool_calls:
+            # An answer in words: the live form of "I am done".
+            print(f"Penny: {(message.get('content') or '').strip()}")
+            return 0
+        for call in tool_calls:
+            name = call["function"]["name"]
+            try:
+                args = json.loads(call["function"].get("arguments") or "{}")
+            except json.JSONDecodeError:
+                args = {}
+            trace(f"model requests tool: {name} {args}")
+            result = run_tool(name, args)
+            trace(f"tool result: {result}")
+            # The result goes back as a tool message, in the seat
+            # the model reads next. Without this message the model
+            # never learns what its own requested tool found.
+            messages.append(
+                {
+                    "role": "tool",
+                    "tool_call_id": call.get("id", ""),
+                    "name": name,
+                    "content": result,
+                }
+            )
+    trace("stopped: ran out of steps")
+    print("Penny: I ran out of steps before I could answer.")
+    return 0
 
 
 def run_demo():
@@ -140,12 +264,10 @@ def main():
         print(f"penny v1: model={MODEL} key={mask(key)} max_steps={MAX_STEPS}")
         return run_demo()
 
-    # Live mode is taught step by step in AAB 1.05 Part 3, building the
-    # request-with-tools on this same loop. Until that lesson lands,
-    # the offline demo is the runnable form of this stage.
-    print("Live tool-calling arrives with AAB 1.05 Part 3.")
-    print("Run with --offline to walk the loop and read its trace now.")
-    return 0
+    # Live mode: the same loop, with a real model asking for the
+    # tools. Built step by step in AAB 1.05 Part 3.
+    print(f"penny v1: model={MODEL} key={mask(os.environ.get(KEY_NAME, ''))} max_steps={MAX_STEPS}")
+    return run_agent()
 
 
 if __name__ == "__main__":
