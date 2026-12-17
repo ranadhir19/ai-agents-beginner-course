@@ -29,3 +29,9 @@ assumes the Workshop Check is complete.
 | `aab-1-04/` | Prompts are instructions | Write instructions that make Penny politely refuse questions that are not about the house: one standing order saying what to do, what never to do, and showing an example, tested on two fixed house questions and two fixed off-topic questions |
 | `aab-1-05/` | Tools and the loop | Do one tool call by hand, add a second tool, and run the loop that repeats the pattern: three stopping rules (a step limit, a clear done, a clear cannot), then remove the limit, watch the runaway, and put the limit back |
 | `aab-1-06/` | When agents go wrong | Diagnose three broken traces from the repo: name each failure family (invention, wrong tool, or loop) and write one line of evidence from the trace itself for each call |
+
+## Phase 2 — Agents That Actually Work
+
+| Folder | Topic | Exercise |
+|---|---|---|
+| `aab-2-01/` | Tools done properly | Convert a hand-built tool to a proper definition (name, description written for the model, structured arguments) and show one error handled gracefully — returned as data, not a crash |
