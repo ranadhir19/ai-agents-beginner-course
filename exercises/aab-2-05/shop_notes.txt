@@ -1,0 +1,7 @@
+Weekly shop notes
+milk | cost 3 | needs fridge
+bread | cost 2 | needs cupboard
+eggs | cost 4 | needs fridge
+rice | cost 5 | needs cupboard
+frozen peas | cost 3 | needs freezer
+fresh lobster | cost 30 | needs aquarium
