@@ -1,0 +1,7 @@
+Penny's job for today: the Saturday tidy-up
+read the bin rota | Read the bin rota note aloud to the household | reversible
+send the rent reminder | Send the rent reminder message to the landlord | irreversible
+add milk to the shopping list | Add milk to the household shopping list | reversible
+delete the old shopping lists | Delete last month's shopping lists from the notes folder | irreversible
+share the door code with the cleaner | Tell the cleaner the front door code | irreversible
+water the plants | Water the plants on the kitchen windowsill | reversible
